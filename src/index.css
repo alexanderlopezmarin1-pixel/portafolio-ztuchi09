@@ -1,0 +1,79 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #eef2ff;
+    color: #0b1026;
+    font-family: var(--font-sans);
+  }
+
+  html.dark {
+    background-color: #050816;
+    color: #f1f5f9;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Studio print grid + subtle halftone paper feel */
+.bg-studio-grid {
+  background-size: 52px 52px;
+  background-image:
+    linear-gradient(to right, rgba(37, 99, 235, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124, 58, 237, 0.055) 1px, transparent 1px);
+}
+
+.bg-halftone-dots {
+  background-image: radial-gradient(rgba(30, 41, 89, 0.09) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+html.dark .bg-halftone-dots {
+  background-image: radial-gradient(rgba(165, 180, 252, 0.08) 1px, transparent 1px);
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #e2e8fc;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #050816;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #1d4ed8 0%, #4f46e5 50%, #7c3aed 100%);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #2563eb 0%, #6366f1 50%, #9333ea 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

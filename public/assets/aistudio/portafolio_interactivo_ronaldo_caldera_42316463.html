@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ronaldo Caldera — Diseño Gráfico, Edición Audiovisual & Gran Formato</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#090D16',
+            surface: '#0F1626',
+            indigoAccent: '#1D4ED8',
+            electricBlue: '#2563EB',
+            skyCyan: '#38BDF8',
+            purpleDeep: '#6D28D9',
+            violetBright: '#7C3AED',
+            violetGlow: '#A855F7',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lenis Smooth Scroll + GSAP 3.12 (Core, ScrollTrigger, Flip, Observer) -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Observer.min.js"></script>
+
+  <style>
+    :root {
+      --bg-primary: #090d16;
+      --surface-glass: rgba(15, 22, 38, 0.74);
+      --border-glass: rgba(168, 85, 247, 0.16);
+      --accent-blue: #2563eb;
+      --accent-purple: #7c3aed;
+    }
+
+    /* Sin scroll-behavior: smooth para evitar conflictos con Lenis */
+    html.lenis,
+    html.lenis body {
+      height: auto;
+    }
+
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+
+    .lenis.lenis-stopped {
+      overflow: hidden;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: #f4f4f5;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Cuadrícula arquitectónica sutil inspirada en retículas editoriales y pre-prensa */
+    .bg-grid-pattern {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(168, 85, 247, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+    }
+
+    /* Superficie Glassmorphism con matiz azul-morado */
+    .glass-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glass);
+      box-shadow: 0 20px 45px -18px rgba(9, 13, 22, 0.85), 0 0 0 1px rgba(37, 99, 235, 0.08);
+    }
+
+    .glass-card-hover {
+      border-color: rgba(168, 85, 247, 0.16);
+    }
+    .glass-card-hover:hover {
+      border-color: rgba(168, 85, 247, 0.55);
+      box-shadow: 0 24px 50px -18px rgba(109, 40, 217, 0.35), 0 0 24px -8px rgba(56, 189, 248, 0.25);
+    }
+
+    /* Prevención de FOUC en elementos animados por GSAP */
+    .gsap-hero-reveal,
+    .gsap-hero-card,
+    .gsap-bento-item,
+    .gsap-skill-pill,
+    .gsap-payment-card {
+      visibility: hidden;
+    }
+
+    /* Contenedor de máscara para titulares */
+    .line-mask {
+      overflow: hidden;
+      display: block;
+    }
+
+    /* Barra de desplazamiento minimalista */
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090d16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #2563eb, #7c3aed);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, #38bdf8, #a855f7);
+    }
+  </style>
+</head>
+<body class="bg-grid-pattern antialiased selection:bg-[#7C3AED] selection:text-white">
+
+  <!-- Barra Superior de Progreso de Lectura impulsada por Lenis / ScrollTrigger -->
+  <div class="pointer-events-none fixed top-0 right-0 left-0 z-50 h-[3px] bg-white/5">
+    <div id="scroll-progress-bar" class="h-full w-full origin-left scale-x-0 bg-gradient-to-r from-[#1D4ED8] via-[#7C3AED] to-[#A855F7]"></div>
+  </div>
+
+  <!-- Resplandor ambiental fijo en tonos morados y azules -->
+  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+    <div class="absolute -top-40 -left-24 h-96 w-96 rounded-full bg-[#1D4ED8]/22 blur-[135px]"></div>
+    <div class="absolute top-1/4 -right-28 h-[26rem] w-[26rem] rounded-full bg-[#6D28D9]/22 blur-[150px]"></div>
+    <div class="absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-[#7C3AED]/15 blur-[145px]"></div>
+  </div>
+
+  <!-- Navbar Flotante Glassmorphism -->
+  <header class="sticky top-3 z-40 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="glass-card flex items-center justify-between rounded-2xl px-4 py-3 sm:px-6">
+      <!-- Monograma y Marca -->
+      <a href="#inicio" class="group flex items-center gap-3 focus:outline-none">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#1D4ED8] via-[#2563EB] to-[#7C3AED] font-mono text-sm font-bold tracking-tighter text-white shadow-lg shadow-[#6D28D9]/35">
+          RC
+        </div>
+        <div>
+          <span class="block text-sm font-bold tracking-tight text-white">Ronaldo Caldera</span>
+          <span class="block font-mono text-[11px] text-purple-300/80">CABIMAS • 2026</span>
+        </div>
+      </a>
+
+      <!-- Enlaces Desktop -->
+      <nav class="hidden items-center gap-6 text-xs font-semibold text-slate-400 lg:flex">
+        <a href="#sobre-mi" class="hover:text-white">Sobre mí</a>
+        <a href="#trayectoria" class="hover:text-white">Trayectoria & Habilidades</a>
+        <a href="#proyectos" class="hover:text-white">Proyectos</a>
+        <a href="#pagos" class="hover:text-white">Métodos de Pago</a>
+        <a href="#contacto" class="hover:text-white">Contacto</a>
+      </nav>
+
+      <!-- Indicador de Disponibilidad + Menú Móvil -->
+      <div class="flex items-center gap-3">
+        <div class="hidden items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-medium text-emerald-300 sm:flex">
+          <span class="status-dot h-2 w-2 rounded-full bg-emerald-400"></span>
+          <span>Disponible para proyectos</span>
+        </div>
+        <button id="mobile-menu-btn" aria-label="Abrir menú" class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-200 lg:hidden">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú Móvil Desplegable -->
+    <div id="mobile-menu" class="glass-card mt-2 hidden rounded-2xl p-4 lg:hidden">
+      <div class="flex flex-col space-y-2 text-sm font-medium text-slate-300">
+        <a href="#sobre-mi" class="mobile-link rounded-xl px-3 py-2.5 hover:bg-white/5 hover:text-white">Sobre mí</a>
+        <a href="#trayectoria" class="mobile-link rounded-xl px-3 py-2.5 hover:bg-white/5 hover:text-white">Trayectoria & Habilidades</a>
+        <a href="#proyectos" class="mobile-link rounded-xl px-3 py-2.5 hover:bg-white/5 hover:text-white">Proyectos</a>
+        <a href="#pagos" class="mobile-link rounded-xl px-3 py-2.5 hover:bg-white/5 hover:text-white">Métodos de Pago</a>
+        <a href="#contacto" class="mobile-link rounded-xl px-3 py-2.5 hover:bg-white/5 hover:text-white">Contacto</a>
+      </div>
+    </div>
+  </header>
+
+          <div class="gsap-hero-reveal mb-6 inline-flex items-center gap-2 rounded-full border border-[#A855F7]/35 bg-gradient-to-r from-[#1D4ED8]/20 to-[#7C3AED]/20 px-4 py-1.5 font-mono text-xs font-medium text-purple-200">
+            <span>Cabimas, Venezuela</span>
+            <span class="text-[#38BDF8]">·</span>
+            <span>Diseño Gráfico & Audiovisual</span>
+          </div>
+
+          <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.75rem] lg:leading-[1.08]">
+            <span class="line-mask">
+              <span class="gsap-hero-reveal block">Precisión estructural,</span>
+            </span>
+            <span class="line-mask mt-1.5">
+              <span class="gsap-hero-reveal block bg-gradient-to-r from-white via-[#38BDF8] to-[#A855F7] bg-clip-text text-transparent">
+                cero ruido visual y mejora continua del 1%.
+              </span>
+            </span>
+          </h1>
+
+          <p class="gsap-hero-reveal mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            Soy <strong class="font-semibold text-white">Ronaldo Caldera</strong> (22 años), diseñador gráfico y baterista. Combino el rigor técnico de la pre-prensa y la producción en gran formato con la cadencia rítmica de la edición audiovisual y la filosofía japonesa <span class="font-medium text-purple-300">Kaizen & Bushido</span>.
+          </p>
+
+          <div class="gsap-hero-reveal mt-9 flex flex-wrap items-center gap-4">
+            <a href="#proyectos" class="inline-flex items-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#1D4ED8] to-[#7C3AED] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#6D28D9]/35 hover:from-[#2563EB] hover:to-[#A855F7]">
+              <span>Explorar Proyectos</span>
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+
+            <a href="#pagos" class="inline-flex items-center gap-2.5 rounded-2xl border border-[#A855F7]/25 bg-white/5 px-6 py-3.5 text-sm font-semibold text-slate-200 hover:border-[#A855F7]/65 hover:bg-white/10">
+              <svg class="h-4 w-4 text-purple-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="2" y="5" width="20" height="14" rx="3" />
+                <path d="M2 10h20" />
+              </svg>
+              <span>Métodos de Pago</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Columna Visual Bento Hero -->
+        <div class="lg:col-span-5">
+          <div class="gsap-hero-card glass-card relative overflow-hidden rounded-3xl p-6 sm:p-8">
+            <div class="mb-5 flex items-center justify-between border-b border-white/10 pb-4 font-mono text-[11px] text-slate-400">
+              <span>CMYK • 300 DPI • PDF/X-1a</span>
+              <span class="rounded-md bg-[#7C3AED]/25 px-2.5 py-0.5 text-purple-200">KAIZEN // +1%</span>
+            </div>
+
+            <!-- Arte Geométrico Minimalista (Enso + Retícula Técnica) -->
+            <div class="relative mx-auto my-3 flex h-52 w-full items-center justify-center rounded-2xl border border-[#A855F7]/20 bg-[#070A12] p-4">
+              <svg class="h-40 w-40" viewBox="0 0 200 200" fill="none">
+                <circle cx="100" cy="100" r="78" stroke="rgba(168,85,247,0.18)" stroke-width="1" stroke-dasharray="4 4" />
+                <circle class="hero-ring" cx="100" cy="100" r="62" stroke="url(#heroGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="310 90" />
+                <rect x="64" y="64" width="72" height="72" rx="16" stroke="rgba(56,189,248,0.5)" stroke-width="1.5" />
+                <circle cx="100" cy="100" r="14" fill="#A855F7" />
+                <path d="M100 12V30M100 170V188M12 100H30M170 100H188" stroke="rgba(255,255,255,0.38)" stroke-width="1.5" stroke-linecap="round" />
+                <defs>
+                  <linearGradient id="heroGrad" x1="20" y1="20" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#2563EB" />
+                    <stop offset="55%" stop-color="#7C3AED" />
+                    <stop offset="100%" stop-color="#A855F7" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="absolute bottom-3 left-3 font-mono text-[10px] text-slate-500">
+                GRID // 12-COL SYSTEM
+              </div>
+              <div class="absolute top-3 right-3 font-mono text-[10px] text-purple-300">
+                CABIMAS • VE
+              </div>
+            </div>
+
+            <!-- Indicadores Clave -->
+            <div class="mt-5 grid grid-cols-3 gap-3">
+              <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 text-center">
+                <span class="block text-xl font-bold text-white">5+</span>
+                <span class="mt-0.5 block text-[11px] text-slate-400">Suites Pro</span>
+              </div>
+              <div class="rounded-2xl border border-[#A855F7]/20 bg-[#7C3AED]/10 p-3.5 text-center">
+                <span class="block text-xl font-bold text-purple-300">100%</span>
+                <span class="mt-0.5 block text-[11px] text-slate-400">Pre-prensa</span>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 text-center">
+                <span class="block text-xl font-bold text-[#38BDF8]">4/4</span>
+                <span class="mt-0.5 block text-[11px] text-slate-400">Ritmo Visual</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SOBRE MÍ, TRAYECTORIA & HABILIDADES (BENTO GRID) -->
+    <section id="sobre-mi" class="py-16 sm:py-20">
+      <div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-purple-300">01 // Identidad & Enfoque</span>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">Sobre mí, estudios y trayectoria</h2>
+        </div>
+        <p class="max-w-md text-sm text-slate-400">
+          La disciplina rítmica de la batería aplicada a retículas gráficas, producción física de gran formato y narrativa digital.
+        </p>
+      </div>
+
+      <div class="bento-grid grid grid-cols-1 gap-5 md:grid-cols-12">
+        <!-- Tarjeta 1: Quién Soy -->
+        <article class="gsap-bento-item glass-card glass-card-hover rounded-3xl p-7 md:col-span-7">
+          <div class="mb-4 flex items-center justify-between">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#1D4ED8]/30 to-[#7C3AED]/30 text-purple-300">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              </svg>
+            </span>
+            <span class="font-mono text-xs text-slate-400">22 AÑOS • CABIMAS, ZULIA</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">Quién soy</h3>
+          <p class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+            Soy <strong class="font-semibold text-white">Ronaldo Caldera</strong>, estudiante de Diseño Gráfico y baterista. Entiendo la comunicación visual como una composición rítmica: cada elemento tiene un tiempo, un peso y un espacio negativo que permite que el mensaje respire y conecte sin ruido innecesario.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-300">Minimalismo Japonés</span>
+            <span class="rounded-lg border border-[#A855F7]/25 bg-[#7C3AED]/10 px-3 py-1 text-xs text-purple-200">Kaizen & Bushido</span>
+            <span class="rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-300">Precisión Técnica</span>
+          </div>
+        </article>
+
+        <!-- Tarjeta 2: Formación & Trabajo Especial de Grado -->
+        <article class="gsap-bento-item glass-card glass-card-hover rounded-3xl p-7 md:col-span-5">
+          <div class="mb-4 flex items-center justify-between">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#1D4ED8]/30 to-[#7C3AED]/30 text-[#38BDF8]">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+              </svg>
+            </span>
+            <span class="rounded-full border border-[#A855F7]/35 bg-[#7C3AED]/15 px-3 py-1 font-mono text-[11px] text-purple-200">
+              TRABAJO DE GRADO
+            </span>
+          </div>
+          <h3 class="text-xl font-bold text-white">Formación & Tesis</h3>
+          <p class="mt-3 text-sm leading-relaxed text-slate-300">
+            Estudiante de Diseño Gráfico con <span class="text-white">Trabajo Especial de Grado</span> enfocado en estrategias de publicidad exterior —<span class="text-white">gallardetes, valla publicitaria, moppi y fachada</span>— para <strong class="text-purple-300">Master Prints C.A.</strong> en el municipio <span class="text-white">Cabimas</span> (excluyendo Ciudad Ojeda y Tía Juana).
+          </p>
+        </article>
+
+        <!-- Tarjeta 3: Experiencia Laboral Profesional -->
+        <article id="trayectoria" class="gsap-bento-item glass-card glass-card-hover rounded-3xl p-7 md:col-span-12">
+          <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div class="flex items-center gap-3.5">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#1D4ED8]/30 to-[#7C3AED]/30 text-purple-300">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="2" y="7" width="20" height="14" rx="2" />
+                  <path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2" />
+                </svg>
+              </span>
+              <div>
+                <h3 class="text-xl font-bold text-white">Experiencia Laboral — Master Prints C.A.</h3>
+                <p class="text-xs font-medium uppercase tracking-wider text-purple-300">
+                  Rol Profesional en Producción Gráfica & Gran Formato
+                </p>
+              </div>
+            </div>
+            <span class="self-start rounded-full border border-[#A855F7]/25 bg-white/5 px-3.5 py-1.5 font-mono text-xs text-slate-200 sm:self-auto">
+              FEBRERO – MARZO 2026
+            </span>
+          </div>
+
+          <p class="mt-4 text-sm leading-relaxed text-slate-300">
+            Desempeño laboral directo en línea de producción publicitaria: preparación técnica de archivos y ejecución de <span class="font-medium text-white">corte en plotter</span>, <span class="font-medium text-white">impresión DTF y sublimación textil</span>, <span class="font-medium text-white">rotulación vehicular y de motocicletas</span>, instalación de <span class="font-medium text-white">vinil microperforado</span> y producción de <span class="font-medium text-white">gigantografía</span> de alta resistencia.
+          </p>
+        </article>
+      </div>
+
+      <!-- Habilidades & Stack Técnico -->
+      <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <!-- Especialidades -->
+        <div class="glass-card rounded-3xl p-7 lg:col-span-7">
+          <h3 class="text-lg font-bold text-white">Habilidades & Especialidades</h3>
+          <p class="mt-1 text-xs text-slate-400">Dominio integral desde el concepto vectorial hasta la salida física o audiovisual.</p>
+
+          <div class="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+            <div class="gsap-skill-pill rounded-2xl border border-white/10 bg-white/[0.03] p-4 hover:border-[#A855F7]/60">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold text-white">Diseño Gráfico</span>
+                <span class="font-mono text-[11px] text-purple-300">BRANDING</span>
+              </div>
+              <p class="mt-1.5 text-xs text-slate-400">Identidad visual, construcción de logotipos, piezas comerciales y señalética.</p>
+            </div>
+
+            <div class="gsap-skill-pill rounded-2xl border border-white/10 bg-white/[0.03] p-4 hover:border-[#38BDF8]/60">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold text-white">Edición Audiovisual</span>
+                <span class="font-mono text-[11px] text-[#38BDF8]">MOTION / REELS</span>
+              </div>
+              <p class="mt-1.5 text-xs text-slate-400">Montaje dinámico sincronizado al ritmo, cortes limpios y narrativa comercial.</p>
+            </div>
+
+            <div class="gsap-skill-pill rounded-2xl border border-white/10 bg-white/[0.03] p-4 hover:border-[#A855F7]/60">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold text-white">Gigantografía & Pre-prensa</span>
+                <span class="font-mono text-[11px] text-purple-300">CMYK / 300 DPI</span>
+              </div>
+              <p class="mt-1.5 text-xs text-slate-400">Preparación PDF/X-1a, conversión a curvas, sangrados, DTF, plotter y gran formato.</p>
+            </div>
+
+            <div class="gsap-skill-pill rounded-2xl border border-white/10 bg-white/[0.03] p-4 hover:border-[#38BDF8]/60">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold text-white">UI / UX en Figma</span>
+                <span class="font-mono text-[11px] text-[#38BDF8]">DIGITAL</span>
+              </div>
+              <p class="mt-1.5 text-xs text-slate-400">Wireframing, sistemas de diseño Bento y prototipos web interactivos.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Software de Producción -->
+        <div class="glass-card flex flex-col justify-between rounded-3xl p-7 lg:col-span-5">
+          <div>
+            <h3 class="text-lg font-bold text-white">Software & Herramientas</h3>
+            <p class="mt-1 text-xs text-slate-400">Flujo de trabajo híbrido vectorial, rasterizado y prototipado.</p>
+
+            <div class="mt-5 flex flex-wrap gap-2.5">
+              <span class="gsap-skill-pill inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#0B111E] px-3.5 py-2 text-xs font-semibold text-slate-200 hover:border-[#38BDF8]">
+                <span class="h-2 w-2 rounded-full bg-[#38BDF8]"></span> Figma
+              </span>
+              <span class="gsap-skill-pill inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#0B111E] px-3.5 py-2 text-xs font-semibold text-slate-200 hover:border-[#A855F7]">
+                <span class="h-2 w-2 rounded-full bg-[#A855F7]"></span> Adobe Illustrator
+              </span>
+              <span class="gsap-skill-pill inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#0B111E] px-3.5 py-2 text-xs font-semibold text-slate-200 hover:border-[#2563EB]">
+                <span class="h-2 w-2 rounded-full bg-[#2563EB]"></span> Adobe Photoshop
+              </span>
+              <span class="gsap-skill-pill inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#0B111E] px-3.5 py-2 text-xs font-semibold text-slate-200 hover:border-[#7C3AED]">
+                <span class="h-2 w-2 rounded-full bg-[#7C3AED]"></span> CorelDRAW 2025
+              </span>
+              <span class="gsap-skill-pill inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#0B111E] px-3.5 py-2 text-xs font-semibold text-slate-200 hover:border-[#38BDF8]">
+                <span class="h-2 w-2 rounded-full bg-[#6D28D9]"></span> Affinity
+              </span>
+            </div>
+          </div>
+
+          <div class="mt-8 rounded-2xl border border-[#A855F7]/30 bg-gradient-to-r from-[#1D4ED8]/20 to-[#7C3AED]/20 p-4">
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-purple-200">Estándar de Pre-prensa</span>
+            <p class="mt-1.5 font-mono text-xs leading-relaxed text-slate-300">
+              CMYK • 300 DPI • PDF/X-1a • Conversión a Curvas • Trazado Plotter • Mockups Fotorrealistas
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROYECTOS DESTACADOS (FILTROS GSAP FLIP + MODAL DETALLADO) -->
+    <section id="proyectos" class="py-16 sm:py-20">
+      <div class="mb-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-purple-300">02 // Selección Curada</span>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">Proyectos destacados</h2>
+        </div>
+
+        <!-- Filtros Interactivos GSAP Flip -->
+        <div id="project-filters" class="flex flex-wrap gap-2">
+          <button data-filter="all" class="filter-btn rounded-xl bg-gradient-to-r from-[#1D4ED8] to-[#7C3AED] px-4 py-2 text-xs font-semibold text-white shadow-md shadow-[#6D28D9]/30">
+            Todos
+          </button>
+          <button data-filter="exterior" class="filter-btn rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-300 hover:border-[#A855F7]/40 hover:text-white">
+            Publicidad Exterior
+          </button>
+          <button data-filter="branding" class="filter-btn rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-300 hover:border-[#A855F7]/40 hover:text-white">
+            Branding & Comercial
+          </button>
+          <button data-filter="audiovisual" class="filter-btn rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-300 hover:border-[#A855F7]/40 hover:text-white">
+            Edición Audiovisual
+          </button>
+          <button data-filter="ui" class="filter-btn rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-300 hover:border-[#A855F7]/40 hover:text-white">
+            UI / Web
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid de 5 Proyectos Destacados -->
+      <div id="projects-grid" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <!-- Proyecto 1 -->
+        <article data-category="exterior" data-project-id="0" class="project-card glass-card glass-card-hover group cursor-pointer overflow-hidden rounded-3xl">
+          <div class="relative h-52 overflow-hidden border-b border-white/10 bg-gradient-to-br from-[#090D16] via-[#1D4ED8]/30 to-[#6D28D9]/35 p-6">
+            <svg class="project-art h-full w-full" viewBox="0 0 320 160" fill="none">
+              <rect x="22" y="20" width="172" height="84" rx="8" fill="#7C3AED" fill-opacity="0.25" stroke="#A855F7" stroke-width="2" />
+              <rect x="97" y="104" width="22" height="44" fill="rgba(255,255,255,0.16)" />
+              <line x1="38" y1="46" x2="146" y2="46" stroke="#fff" stroke-width="4" stroke-linecap="round" />
+              <line x1="38" y1="63" x2="116" y2="63" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" />
+              <rect x="224" y="34" width="64" height="112" rx="10" fill="rgba(255,255,255,0.05)" stroke="rgba(168,85,247,0.45)" stroke-width="1.5" />
+              <circle cx="256" cy="75" r="16" fill="#A855F7" />
+            </svg>
+            <span class="absolute top-4 left-4 rounded-lg bg-[#090D16]/85 px-2.5 py-1 font-mono text-[10px] font-medium text-purple-200 backdrop-blur-md">
+              PUBLICIDAD EXTERIOR
+            </span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-lg font-bold text-white group-hover:text-purple-300">Publicidad Exterior Master Prints C.A. — Cabimas</h3>
+            <p class="mt-2 text-xs leading-relaxed text-slate-400">
+              Gallardetes, valla publicitaria, moppi y fachada comercial en Cabimas (excluyendo Ciudad Ojeda y Tía Juana).
+            </p>
+            <div class="mt-4 flex items-center justify-between border-t border-white/10 pt-3 font-mono text-[11px] text-slate-500">
+              <span>Illustrator • CorelDRAW 2025</span>
+              <span class="text-purple-300">Ficha técnica →</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyecto 2 -->
+        <article data-category="branding" data-project-id="1" class="project-card glass-card glass-card-hover group cursor-pointer overflow-hidden rounded-3xl">
+          <div class="relative h-52 overflow-hidden border-b border-white/10 bg-gradient-to-br from-[#0F1626] via-[#1D4ED8]/25 to-[#090D16] p-6">
+            <svg class="project-art h-full w-full" viewBox="0 0 320 160" fill="none">
+              <circle cx="160" cy="80" r="52" stroke="#3B82F6" stroke-width="2" stroke-dasharray="6 4" />
+              <path d="M125 62C132 45 145 42 150 56M195 62C188 45 175 42 170 56" stroke="#fff" stroke-width="4" stroke-linecap="round" />
+              <polygon points="160,56 184,96 136,96" fill="#1D4ED8" stroke="#fff" stroke-width="2" />
+              <rect x="115" y="110" width="90" height="12" rx="6" fill="rgba(255,255,255,0.88)" />
+            </svg>
+            <span class="absolute top-4 left-4 rounded-lg bg-[#090D16]/80 px-2.5 py-1 font-mono text-[10px] font-medium text-blue-300 backdrop-blur-md">
+              BRANDING & COMERCIAL
+            </span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-lg font-bold text-white group-hover:text-purple-300">Identidad Visual & Rotulación El Toro Loco</h3>
+            <p class="mt-2 text-xs leading-relaxed text-slate-400">
+              Construcción de logotipo vectorial, sistema cromático de alto contraste y artes finales listos para rotulación e impresión comercial.
+            </p>
+            <div class="mt-4 flex items-center justify-between border-t border-white/10 pt-3 font-mono text-[11px] text-slate-500">
+              <span>Illustrator • Photoshop</span>
+              <span class="text-purple-300">Ficha técnica →</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyecto 3 -->
+        <article data-category="branding" data-project-id="2" class="project-card glass-card glass-card-hover group cursor-pointer overflow-hidden rounded-3xl">
+          <div class="relative h-52 overflow-hidden border-b border-white/10 bg-gradient-to-br from-[#090D16] via-[#6D28D9]/25 to-[#1D4ED8]/30 p-6">
+            <svg class="project-art h-full w-full" viewBox="0 0 320 160" fill="none">
+              <rect x="52" y="32" width="216" height="96" rx="14" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" fill="rgba(255,255,255,0.03)" />
+              <circle cx="112" cy="80" r="26" stroke="#3B82F6" stroke-width="4" />
+              <circle cx="208" cy="80" r="26" stroke="#3B82F6" stroke-width="4" />
+              <path d="M112 80L155 56H188L208 80" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="absolute top-4 left-4 rounded-lg bg-[#090D16]/80 px-2.5 py-1 font-mono text-[10px] font-medium text-blue-300 backdrop-blur-md">
+              BRANDING & COMERCIAL
+            </span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-lg font-bold text-white group-hover:text-purple-300">Branding & Gráfica Comercial MotoSpa Mármol</h3>
+            <p class="mt-2 text-xs leading-relaxed text-slate-400">
+              Identidad corporativa automotriz, señalética de estación, viniles troquelados y mockups fotorrealistas en punto de venta.
+            </p>
+            <div class="mt-4 flex items-center justify-between border-t border-white/10 pt-3 font-mono text-[11px] text-slate-500">
+              <span>CorelDRAW 2025 • Photoshop</span>
+              <span class="text-purple-300">Ficha técnica →</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyecto 4 -->
+        <article data-category="audiovisual" data-project-id="3" class="project-card glass-card glass-card-hover group cursor-pointer overflow-hidden rounded-3xl">
+          <div class="relative h-52 overflow-hidden border-b border-white/10 bg-gradient-to-br from-[#0F1626] via-[#7C3AED]/30 to-[#090D16] p-6">
+            <svg class="project-art h-full w-full" viewBox="0 0 320 160" fill="none">
+              <rect x="34" y="28" width="252" height="104" rx="12" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
+              <rect x="48" y="48" width="90" height="14" rx="4" fill="#1D4ED8" />
+              <rect x="144" y="48" width="128" height="14" rx="4" fill="#3B82F6" fill-opacity="0.65" />
+              <rect x="48" y="72" width="150" height="14" rx="4" fill="rgba(255,255,255,0.22)" />
+              <rect x="204" y="72" width="68" height="14" rx="4" fill="#1D4ED8" />
+              <rect x="48" y="96" width="224" height="14" rx="4" fill="rgba(59,130,246,0.25)" />
+              <line x1="168" y1="24" x2="168" y2="136" stroke="#fff" stroke-width="2" />
+            </svg>
+            <span class="absolute top-4 left-4 rounded-lg bg-[#090D16]/80 px-2.5 py-1 font-mono text-[10px] font-medium text-blue-300 backdrop-blur-md">
+              EDICIÓN AUDIOVISUAL
+            </span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-lg font-bold text-white group-hover:text-purple-300">Reel & Edición Audiovisual Comercial</h3>
+            <p class="mt-2 text-xs leading-relaxed text-slate-400">
+              Montaje audiovisual de ritmo dinámico sincronizado con acentos musicales, tipografía cinética y gradación limpia.
+            </p>
+            <div class="mt-4 flex items-center justify-between border-t border-white/10 pt-3 font-mono text-[11px] text-slate-500">
+              <span>Postproducción • 60 FPS</span>
+              <span class="text-purple-300">Ficha técnica →</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyecto 5 -->
+        <article data-category="ui" data-project-id="4" class="project-card glass-card glass-card-hover group cursor-pointer overflow-hidden rounded-3xl">
+          <div class="relative h-52 overflow-hidden border-b border-white/10 bg-gradient-to-br from-[#0F1626] via-[#2563EB]/25 to-[#6D28D9]/25 p-6">
+            <svg class="project-art h-full w-full" viewBox="0 0 320 160" fill="none">
+              <rect x="108" y="16" width="104" height="128" rx="18" fill="#090D16" stroke="#3B82F6" stroke-width="2" />
+              <rect x="122" y="34" width="76" height="28" rx="6" fill="#1D4ED8" fill-opacity="0.35" />
+              <circle cx="140" cy="84" r="10" fill="#3B82F6" />
+              <circle cx="180" cy="84" r="10" fill="rgba(255,255,255,0.2)" />
+              <rect x="122" y="106" width="76" height="22" rx="6" fill="rgba(255,255,255,0.08)" />
+            </svg>
+            <span class="absolute top-4 left-4 rounded-lg bg-[#090D16]/80 px-2.5 py-1 font-mono text-[10px] font-medium text-blue-300 backdrop-blur-md">
+              UI / WEB
+            </span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-lg font-bold text-white group-hover:text-purple-300">Plataforma Web de Percusión & Ritmo</h3>
+            <p class="mt-2 text-xs leading-relaxed text-slate-400">
+              Wireframe estructural y diseño de interfaz interactiva en Figma para práctica de métricas y subdivisión rítmica en batería.
+            </p>
+            <div class="mt-4 flex items-center justify-between border-t border-white/10 pt-3 font-mono text-[11px] text-slate-500">
+              <span>Figma • Bento UI System</span>
+              <span class="text-purple-300">Ficha técnica →</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. GALERÍA DE MÉTODOS DE PAGO (FILTROS GSAP FLIP + COPIADO + MODAL QR) -->
+    <section id="pagos" class="py-16 sm:py-20">
+      <div class="mb-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-purple-300">03 // Facturación Directa</span>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">Galería de métodos de pago</h2>
+          <p class="mt-2 max-w-2xl text-sm text-slate-400">
+            Canales verificados en Bolívares y Dólares/USDT. Copia los datos con un clic o abre la ficha QR para escanear.
+          </p>
+        </div>
+
+        <!-- Filtros por Moneda con Flip -->
+        <div class="flex flex-wrap gap-2">
+          <button data-pay-filter="all" class="pay-filter-btn rounded-xl bg-gradient-to-r from-[#1D4ED8] to-[#7C3AED] px-4 py-2 text-xs font-semibold text-white shadow-md shadow-[#6D28D9]/30">
+            Todos
+          </button>
+          <button data-pay-filter="ves" class="pay-filter-btn rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-300 hover:text-white">
+            Bolívares (VES)
+          </button>
+          <button data-pay-filter="usd" class="pay-filter-btn rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-300 hover:text-white">
+            Dólares / Cripto (USD/USDT)
+          </button>
+        </div>
+      </div>
+
+      <div id="payment-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Método 1: Pago Móvil (Venezuela) -->
+        <div data-pay-type="ves" class="gsap-payment-card glass-card glass-card-hover flex flex-col justify-between rounded-3xl p-6">
+          <div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#2563EB]/20 text-[#38BDF8]">
+                  <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="7" y="2" width="10" height="20" rx="2.5" />
+                    <circle cx="12" cy="18" r="1" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-white">Pago Móvil (Venezuela)</h3>
+                  <span class="font-mono text-[11px] text-slate-400">ACREDITACIÓN INMEDIATA</span>
+                </div>
+              </div>
+              <span class="rounded-lg border border-[#38BDF8]/35 bg-[#2563EB]/15 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#38BDF8]">
+                VES
+              </span>
+            </div>
+
+            <div class="mt-5 space-y-2 rounded-2xl border border-white/10 bg-[#080C14] p-4 font-mono text-xs text-slate-300">
+              <div class="flex justify-between">
+                <span class="text-slate-500">Banco:</span>
+                <span class="text-white">Banco de Venezuela (0102)</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Teléfono:</span>
+                <span class="text-white">0412-000-0000</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Cédula:</span>
+                <span class="text-white">V-30.000.000</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 flex gap-2.5">
+            <button
+              data-copy="Pago Móvil - Banco de Venezuela (0102) | Tel: 0412-000-0000 | CI: V-30.000.000"
+              class="copy-pay-btn flex-1 rounded-xl bg-gradient-to-r from-[#1D4ED8] to-[#7C3AED] px-4 py-2.5 text-xs font-semibold text-white hover:from-[#2563EB] hover:to-[#A855F7]"
+            >
+              Copiar datos
+            </button>
+            <button
+              data-qr-title="Pago Móvil (Venezuela)"
+              data-qr-detail="Banco de Venezuela (0102) • Teléfono: 0412-000-0000 • C.I.: V-30.000.000"
+              class="qr-modal-btn rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-xs font-semibold text-slate-200 hover:border-[#A855F7] hover:text-white"
+            >
+              Ver ficha / QR
+            </button>
+          </div>
+        </div>
+
+        <!-- Método 2: Transferencia Bancaria Nacional -->
+        <div data-pay-type="ves" class="gsap-payment-card glass-card glass-card-hover flex flex-col justify-between rounded-3xl p-6">
+          <div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#2563EB]/20 text-[#38BDF8]">
+                  <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M4 10V8l8-4 8 4v2M6 10v8M10 10v8M14 10v8M18 10v8M3 18h18" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-white">Transferencia Bancaria</h3>
+                  <span class="font-mono text-[11px] text-slate-400">CUENTA CORRIENTE NACIONAL</span>
+                </div>
+              </div>
+              <span class="rounded-lg border border-[#38BDF8]/35 bg-[#2563EB]/15 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#38BDF8]">
+                VES
+              </span>
+            </div>
+
+            <div class="mt-5 space-y-2 rounded-2xl border border-white/10 bg-[#080C14] p-4 font-mono text-xs text-slate-300">
+              <div class="flex justify-between">
+                <span class="text-slate-500">Titular:</span>
+                <span class="text-white">Ronaldo Caldera</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Banco:</span>
+                <span class="text-white">Banco de Venezuela / Banesco</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Cuenta:</span>
+                <span class="text-white">0102-0000-00-0000000000</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 flex gap-2.5">
+            <button
+              data-copy="Titular: Ronaldo Caldera | Cuenta: 0102-0000-00-0000000000 | CI: V-30.000.000"
+              class="copy-pay-btn flex-1 rounded-xl bg-gradient-to-r from-[#1D4ED8] to-[#7C3AED] px-4 py-2.5 text-xs font-semibold text-white hover:from-[#2563EB] hover:to-[#A855F7]"
+            >
+              Copiar datos
+            </button>
+            <button
+              data-qr-title="Transferencia Bancaria Nacional"
+              data-qr-detail="Titular: Ronaldo Caldera • Cuenta: 0102-0000-00-0000000000 • C.I.: V-30.000.000"
+              class="qr-modal-btn rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-xs font-semibold text-slate-200 hover:border-[#A855F7] hover:text-white"
+            >
+              Ver ficha / QR
+            </button>
+          </div>
+        </div>
+
+        <!-- Método 3: Binance Pay (USDT) -->
+        <div data-pay-type="usd" class="gsap-payment-card glass-card glass-card-hover flex flex-col justify-between rounded-3xl p-6">
+          <div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#7C3AED]/20 text-purple-300">
+                  <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <polygon points="12 2 22 12 12 22 2 12 12 2" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-white">Binance Pay (USDT)</h3>
+                  <span class="font-mono text-[11px] text-slate-400">SIN COMISIÓN • BEP20/TRC20</span>
+                </div>
+              </div>
+              <span class="rounded-lg border border-[#A855F7]/35 bg-[#7C3AED]/15 px-2.5 py-1 font-mono text-[10px] font-semibold text-purple-200">
+                USDT
+              </span>
+            </div>
+
+            <div class="mt-5 space-y-2 rounded-2xl border border-white/10 bg-[#080C14] p-4 font-mono text-xs text-slate-300">
+              <div class="flex justify-between">
+                <span class="text-slate-500">Binance ID:</span>
+                <span class="text-white">842910452</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Red On-Chain:</span>
+                <span class="text-white">BNB Smart Chain (BEP20)</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Alias:</span>
+                <span class="text-[#38BDF8]">RonaldoCaldera_Design</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 flex gap-2.5">
+            <button
+              data-copy="Binance Pay ID: 842910452 | Moneda: USDT (Red BEP20 / TRC20)"
+              class="copy-pay-btn flex-1 rounded-xl bg-gradient-to-r from-[#1D4ED8] to-[#7C3AED] px-4 py-2.5 text-xs font-semibold text-white hover:from-[#2563EB] hover:to-[#A855F7]"
+            >
+              Copiar datos
+            </button>
+            <button
+              data-qr-title="Binance Pay (USDT)"
+              data-qr-detail="Binance Pay ID: 842910452 • Red recomendada: BEP20 / TRC20"
+              class="qr-modal-btn rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-xs font-semibold text-slate-200 hover:border-[#A855F7] hover:text-white"
+            >
+              Ver ficha / QR
+            </button>
+          </div>
+        </div>
+
+        <!-- Método 4: Zinli -->
+        <div data-pay-type="usd" class="gsap-payment-card glass-card glass-card-hover flex flex-col justify-between rounded-3xl p-6">
+          <div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#7C3AED]/20 text-purple-300">
+                  <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-white">Zinli Wallet</h3>
+                  <span class="font-mono text-[11px] text-slate-400">TRANSFERENCIA INSTANTÁNEA</span>
+                </div>
+              </div>
+              <span class="rounded-lg border border-[#A855F7]/35 bg-[#7C3AED]/15 px-2.5 py-1 font-mono text-[10px] font-semibold text-purple-200">
+                USD
+              </span>
+            </div>
+
+            <div class="mt-5 space-y-2 rounded-2xl border border-white/10 bg-[#080C14] p-4 font-mono text-xs text-slate-300">
+              <div class="flex justify-between">
+                <span class="text-slate-500">Correo Zinli:</span>
+                <span class="text-white">ronaldo.caldera@pagos.com</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Titular:</span>
+                <span class="text-white">Ronaldo Caldera</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Comisión:</span>
+                <span class="text-[#38BDF8]">0% entre usuarios Zinli</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 flex gap-2.5">
+            <button
+              data-copy="Zinli: ronaldo.caldera@pagos.com | Titular: Ronaldo Caldera"
+              class="copy-pay-btn flex-1 rounded-xl bg-gradient-to-r from-[#1D4ED8] to-[#7C3AED] px-4 py-2.5 text-xs font-semibold text-white hover:from-[#2563EB] hover:to-[#A855F7]"
+            >
+              Copiar datos
+            </button>
+            <button
+              data-qr-title="Zinli Wallet (USD)"
+              data-qr-detail="Correo Zinli: ronaldo.caldera@pagos.com • Titular: Ronaldo Caldera"
+              class="qr-modal-btn rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-xs font-semibold text-slate-200 hover:border-[#A855F7] hover:text-white"
+            >
+              Ver ficha / QR
+            </button>
+          </div>
+        </div>
+
+        <!-- Método 5: PayPal -->
+        <div data-pay-type="usd" class="gsap-payment-card glass-card glass-card-hover flex flex-col justify-between rounded-3xl p-6">
+          <div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#2563EB]/20 text-[#38BDF8]">
+                  <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9" />
+                    <path stroke-linecap="round" d="M2 12h20M12 3a14 14 0 010 18M12 3a14 14 0 000 18" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-white">PayPal Internacional</h3>
+                  <span class="font-mono text-[11px] text-slate-400">PAGOS GLOBALES</span>
+                </div>
+              </div>
+              <span class="rounded-lg border border-[#38BDF8]/35 bg-[#2563EB]/15 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#38BDF8]">
+                USD
+              </span>
+            </div>
+
+            <div class="mt-5 space-y-2 rounded-2xl border border-white/10 bg-[#080C14] p-4 font-mono text-xs text-slate-300">
+              <div class="flex justify-between">
+                <span class="text-slate-500">Usuario:</span>
+                <span class="text-white">@ronaldocaldera</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Correo:</span>
+                <span class="text-white">ronaldo.design@paypal.com</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Condición:</span>
+                <span class="text-slate-400">Sin dirección física</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 flex gap-2.5">
+            <button
+              data-copy="PayPal: ronaldo.design@paypal.com (@ronaldocaldera)"
+              class="copy-pay-btn flex-1 rounded-xl bg-gradient-to-r from-[#1D4ED8] to-[#7C3AED] px-4 py-2.5 text-xs font-semibold text-white hover:from-[#2563EB] hover:to-[#A855F7]"
+            >
+              Copiar datos
+            </button>
+            <button
+              data-qr-title="PayPal Internacional (USD)"
+              data-qr-detail="Correo PayPal: ronaldo.design@paypal.com • Enviar sin dirección de envío"
+              class="qr-modal-btn rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-xs font-semibold text-slate-200 hover:border-[#A855F7] hover:text-white"
+            >
+              Ver ficha / QR
+            </button>
+          </div>
+        </div>
+
+        <!-- Tarjeta Resumen de Esquema de Pago -->
+        <div class="gsap-payment-card glass-card flex flex-col justify-between rounded-3xl border border-[#A855F7]/35 bg-gradient-to-br from-[#1D4ED8]/22 via-[#6D28D9]/20 to-[#090D16] p-6">
+          <div>
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-purple-200">Esquema de Contratación</span>
+            <h3 class="mt-2 text-lg font-bold text-white">Flujo claro y sin fricciones</h3>
+            <ul class="mt-4 space-y-2.5 text-xs leading-relaxed text-slate-300">
+              <li class="flex items-start gap-2">
+                <span class="mt-0.5 text-[#38BDF8]">✓</span>
+                <span><strong>50% de anticipo</strong> para reservar fecha y arrancar bocetado o edición.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="mt-0.5 text-purple-300">✓</span>
+                <span><strong>50% restante</strong> al aprobar la entrega final y recibir archivos maestros.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="mt-0.5 text-[#38BDF8]">✓</span>
+                <span>Reporta tu comprobante directo por WhatsApp para activación inmediata.</span>
+              </li>
+            </ul>
+          </div>
+
+          <a href="#contacto" class="mt-6 inline-flex items-center justify-center rounded-xl border border-[#A855F7]/35 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white hover:bg-gradient-to-r hover:from-[#1D4ED8] hover:to-[#7C3AED]">
+            Reportar pago o cotizar
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CONTACTO -->
+    <section id="contacto" class="py-16 sm:py-24">
+      <div class="glass-card overflow-hidden rounded-3xl p-7 sm:p-12">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <!-- Información Directa -->
+          <div class="lg:col-span-5">
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-purple-300">04 // Contacto Directo</span>
+            <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">Construyamos algo sólido</h2>
+            <p class="mt-4 text-sm leading-relaxed text-slate-300">
+              Disponible para proyectos de identidad visual, publicidad exterior en gran formato, edición audiovisual y diseño de interfaces.
+            </p>
+
+            <div class="mt-8 space-y-4">
+              <div class="flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <div>
+                  <span class="block font-mono text-[10px] uppercase text-slate-400">WhatsApp Directo</span>
+                  <span class="text-sm font-semibold text-white">+58 412-000-0000</span>
+                </div>
+                <button data-copy="+58 412-000-0000" class="copy-pay-btn rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-purple-300 hover:bg-[#7C3AED] hover:text-white">
+                  Copiar
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <div>
+                  <span class="block font-mono text-[10px] uppercase text-slate-400">Correo Electrónico</span>
+                  <span class="text-sm font-semibold text-white">ronaldo.caldera.design@gmail.com</span>
+                </div>
+                <button data-copy="ronaldo.caldera.design@gmail.com" class="copy-pay-btn rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-purple-300 hover:bg-[#7C3AED] hover:text-white">
+                  Copiar
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <a href="#inicio" class="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-300 hover:border-[#A855F7] hover:text-white">
+                  Behance
+                </a>
+                <a href="#inicio" class="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-300 hover:border-[#38BDF8] hover:text-white">
+                  Instagram
+                </a>
+                <a href="#inicio" class="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-300 hover:border-[#A855F7] hover:text-white">
+                  WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulario Interactivo -->
+          <div class="lg:col-span-7">
+            <form id="contact-form" class="space-y-4 rounded-2xl border border-white/10 bg-[#080C14]/90 p-6 sm:p-8">
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="client-name" class="block text-xs font-medium text-slate-300">Nombre o Empresa</label>
+                  <input
+                    id="client-name"
+                    type="text"
+                    required
+                    placeholder="Ej. María Gómez / Café Central"
+                    class="mt-1.5 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-[#A855F7] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label for="project-type" class="block text-xs font-medium text-slate-300">Tipo de Proyecto</label>
+                  <select
+                    id="project-type"
+                    class="mt-1.5 w-full rounded-xl border border-white/10 bg-[#0F1626] px-4 py-3 text-sm text-white focus:border-[#A855F7] focus:outline-none"
+                  >
+                    <option value="Publicidad Exterior & Gran Formato">Publicidad Exterior & Gran Formato</option>
+                    <option value="Branding & Identidad Visual">Branding & Identidad Visual</option>
+                    <option value="Edición Audiovisual">Edición Audiovisual</option>
+                    <option value="Diseño UI / Web en Figma">Diseño UI / Web en Figma</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="client-message" class="block text-xs font-medium text-slate-300">Detalles o Requerimientos</label>
+                <textarea
+                  id="client-message"
+                  rows="4"
+                  required
+                  placeholder="Describe brevemente medidas, formato, referencias o fecha estimada de entrega..."
+                  class="mt-1.5 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-[#A855F7] focus:outline-none"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full rounded-xl bg-gradient-to-r from-[#1D4ED8] to-[#7C3AED] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#6D28D9]/30 hover:from-[#2563EB] hover:to-[#A855F7]"
+              >
+                Enviar mensaje
+              </button>
+
+              <div id="form-feedback" class="hidden rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-center text-xs font-medium text-emerald-300">
+                ✓ Mensaje enviado con éxito. Ronaldo responderá tu solicitud muy pronto.
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Minimalista -->
+  <footer class="border-t border-white/10 py-8 text-center text-xs text-slate-500">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 lg:px-8">
+      <p>© 2026 Ronaldo Caldera — Diseño Gráfico, Edición Audiovisual & Gran Formato.</p>
+      <p class="font-mono text-[11px] text-slate-500">CABIMAS, ZULIA • KAIZEN & BUSHIDO</p>
+    </div>
+  </footer>
+
+  <!-- Botón Flotante "Volver arriba" controlado por Lenis -->
+  <button
+    id="back-to-top-btn"
+    aria-label="Volver arriba"
+    class="fixed right-6 bottom-6 z-40 flex h-12 w-12 translate-y-4 items-center justify-center rounded-2xl border border-[#A855F7]/30 bg-[#0F1626]/90 text-white opacity-0 shadow-xl backdrop-blur-md hover:border-[#A855F7] hover:bg-gradient-to-r hover:from-[#1D4ED8] hover:to-[#7C3AED]"
+  >
+    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- Modal Único para Especificaciones de Proyecto / Ficha QR de Pago -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#05080F]/85 p-4 backdrop-blur-md">
+    <div id="detail-modal-box" class="glass-card relative w-full max-w-lg rounded-3xl border border-white/15 p-7 shadow-2xl">
+      <button id="close-modal-btn" aria-label="Cerrar ventana" class="absolute top-5 right-5 flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-400 hover:text-white">
+        ✕
+      </button>
+      <span id="modal-badge" class="font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-400">DETALLE</span>
+      <h3 id="modal-title" class="mt-2 text-2xl font-bold text-white">Título</h3>
+      <p id="modal-desc" class="mt-3 text-sm leading-relaxed text-slate-300">Descripción</p>
+
+      <!-- Visualización QR Vectorial Generada para Pagos -->
+      <div id="modal-qr-box" class="mt-5 hidden flex-col items-center rounded-2xl border border-white/10 bg-white p-5 text-slate-900">
+        <svg class="h-36 w-36" viewBox="0 0 100 100" fill="none">
+          <rect width="100" height="100" fill="#ffffff" />
+          <rect x="8" y="8" width="26" height="26" stroke="#090D16" stroke-width="5" />
+          <rect x="15" y="15" width="12" height="12" fill="#1D4ED8" />
+          <rect x="66" y="8" width="26" height="26" stroke="#090D16" stroke-width="5" />
+          <rect x="73" y="15" width="12" height="12" fill="#1D4ED8" />
+          <rect x="8" y="66" width="26" height="26" stroke="#090D16" stroke-width="5" />
+          <rect x="15" y="73" width="12" height="12" fill="#1D4ED8" />
+          <path d="M44 12h12v12H44zM44 36h12v24H44zM12 44h24v12H12zM66 46h24v12H66zM46 72h20v20H46zM74 72h18v18H74z" fill="#090D16" />
+        </svg>
+        <span class="mt-2 font-mono text-[11px] font-semibold text-slate-700">ESCANEA O COPIA LOS DATOS DIRECTOS</span>
+      </div>
+
+      <div id="modal-specs" class="mt-5 rounded-2xl border border-white/10 bg-[#080C14] p-4 font-mono text-xs text-slate-300"></div>
+
+      <div class="mt-5 flex justify-end">
+        <button id="modal-copy-btn" class="hidden rounded-xl bg-[#1D4ED8] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#3B82F6]">
+          Copiar datos de pago
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de Confirmación al Copiar -->
+  <div id="copy-toast" class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-6 rounded-2xl border border-[#A855F7]/40 bg-gradient-to-r from-[#1D4ED8] to-[#7C3AED] px-5 py-3 text-xs font-semibold text-white opacity-0 shadow-xl">
+    ✓ Datos copiados al portapapeles
+  </div>
+
+  <script>
+    // Registro de plugins GSAP (ScrollTrigger, Flip y Observer)
+    gsap.registerPlugin(ScrollTrigger, Flip, Observer);
+
+    // Instancia global de Lenis (se inicializa dentro de gsap.matchMedia)
+    let lenisInstance = null;
+
+    // Base de datos de proyectos para inspección modal
+    const projectsData = [
+      {
+        badge: 'PUBLICIDAD EXTERIOR • TRABAJO ESPECIAL DE GRADO',
+        title: 'Publicidad Exterior Master Prints C.A. — Cabimas',
+        desc: 'Estrategia integral de publicidad exterior para Master Prints C.A. en el municipio Cabimas (excluyendo Ciudad Ojeda y Tía Juana), abarcando gallardetes, valla publicitaria, moppi y fachada comercial.',
+        specs: 'Alcance: Cabimas (excluye Ojeda y Tía Juana) • Piezas: Gallardetes, Valla, Moppi y Fachada • Software: Illustrator & CorelDRAW 2025'
+      },
+      {
+        badge: 'BRANDING & IDENTIDAD COMERCIAL',
+        title: 'Identidad Visual & Rotulación El Toro Loco',
+        desc: 'Diseño de logotipo vectorial con alto impacto comercial y legibilidad inmediata a distancia. Incluye construcción geométrica, paleta de color corporativa y preparación de artes finales para rotulación.',
+        specs: 'Entregables: Vector Maestro (.AI / .CDR / .SVG), Guía de Uso y Mockups Fotorrealistas'
+      },
+      {
+        badge: 'BRANDING & GRÁFICA COMERCIAL',
+        title: 'Branding & Gráfica Comercial MotoSpa Mármol',
+        desc: 'Sistema de identidad visual para estética automotriz y cuidado de motocicletas. Desarrollo de marca principal, señalética operativa, vinil microperforado y visualización arquitectónica.',
+        specs: 'Producción: Corte en plotter, vinil laminado, CMYK 300 DPI • Software: CorelDRAW 2025 & Photoshop'
+      },
+      {
+        badge: 'EDICIÓN AUDIOVISUAL • POSTPRODUCCIÓN',
+        title: 'Reel & Edición Audiovisual Comercial',
+        desc: 'Pieza audiovisual de montaje dinámico estructurada bajo métricas rítmicas precisas, transiciones limpias, tipografía minimalista y ajuste cromático para impacto digital.',
+        specs: 'Formato: 1080x1920 (9:16) & 1920x1080 (16:9) • 60 FPS • Ritmo Sincronizado'
+      },
+      {
+        badge: 'UI / WEB • WIREFRAME & PROTOTIPO',
+        title: 'Plataforma Web de Percusión & Ritmo',
+        desc: 'Arquitectura de información y diseño de interfaz interactiva en Figma inspirada en la ejecución de batería: control de tempo, subdivisión visual de compases y estética oscura de alto contraste.',
+        specs: 'Herramienta: Figma • Retícula Bento Grid • Sistema de Componentes Interactivos'
+      }
+    ];
+
+    // Copiado seguro compatible con iframes
+    function copyToClipboard(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('✓ Datos copiados al portapapeles');
+      } catch (err) {
+        showToast('No se pudo copiar automáticamente');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('copy-toast');
+      toast.textContent = message;
+      gsap.killTweensOf(toast);
+      gsap.fromTo(
+        toast,
+        { autoAlpha: 0, y: 20, scale: 0.95 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.3,
+          ease: 'power2.out',
+          onComplete: () => {
+            gsap.to(toast, { autoAlpha: 0, y: 12, duration: 0.3, delay: 2 });
+          }
+        }
+      );
+    }
+
+    // Inicialización de Lenis + GSAP con gsap.matchMedia()
+    function initLenisAndGSAP() {
+      const mm = gsap.matchMedia();
+      const progressBar = document.getElementById('scroll-progress-bar');
+      const backToTopBtn = document.getElementById('back-to-top-btn');
+
+      // 1. Experiencia completa con Lenis Smooth Scroll y animaciones GSAP
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        lenisInstance = new Lenis({
+          lerp: 0.1,
+          smoothWheel: true,
+          autoRaf: false
+        });
+
+        // Sincronización oficial Lenis <-> ScrollTrigger <-> gsap.ticker
+        lenisInstance.on('scroll', (e) => {
+          ScrollTrigger.update();
+
+          // Actualizar barra de progreso superior
+          if (progressBar && e.progress !== undefined) {
+            gsap.set(progressBar, { scaleX: e.progress });
+          }
+
+          // Mostrar / ocultar botón "Volver arriba"
+          if (backToTopBtn) {
+            if (e.scroll > 420) {
+              gsap.to(backToTopBtn, { autoAlpha: 1, y: 0, duration: 0.3, overwrite: 'auto' });
+            } else {
+              gsap.to(backToTopBtn, { autoAlpha: 0, y: 16, duration: 0.3, overwrite: 'auto' });
+            }
+          }
+        });
+
+        const tickerCallback = (time) => {
+          if (lenisInstance) {
+            lenisInstance.raf(time * 1000);
+          }
+        };
+
+        gsap.ticker.add(tickerCallback);
+        gsap.ticker.lagSmoothing(0);
+
+        // Timeline maestro de entrada del Hero
+        const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+        heroTl
+          .fromTo(
+            '.gsap-hero-reveal',
+            { autoAlpha: 0, y: 34 },
+            { autoAlpha: 1, y: 0, duration: 0.85, stagger: 0.1 }
+          )
+          .fromTo(
+            '.gsap-hero-card',
+            { autoAlpha: 0, y: 28, scale: 0.96 },
+            { autoAlpha: 1, y: 0, scale: 1, duration: 0.9 },
+            '-=0.55'
+          );
+
+        // Pulso sutil del indicador de disponibilidad y rotación geométrica
+        gsap.to('.status-dot', {
+          scale: 1.5,
+          opacity: 0.4,
+          duration: 1.2,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut'
+        });
+
+        gsap.to('.hero-ring', {
+          rotation: 360,
+          transformOrigin: '50% 50%',
+          duration: 28,
+          repeat: -1,
+          ease: 'none'
+        });
+
+        // Bento Grid animado con ScrollTrigger.batch()
+        ScrollTrigger.batch('.gsap-bento-item', {
+          start: 'top 84%',
+          once: true,
+          onEnter: (batch) =>
+            gsap.fromTo(
+              batch,
+              { autoAlpha: 0, y: 30 },
+              { autoAlpha: 1, y: 0, duration: 0.75, stagger: 0.12, ease: 'power2.out' }
+            )
+        });
+
+        // Batch para Habilidades y Stack
+        ScrollTrigger.batch('.gsap-skill-pill', {
+          start: 'top 85%',
+          once: true,
+          onEnter: (batch) =>
+            gsap.fromTo(
+              batch,
+              { autoAlpha: 0, y: 20, scale: 0.96 },
+              { autoAlpha: 1, y: 0, scale: 1, duration: 0.6, stagger: 0.07, ease: 'power2.out' }
+            )
+        });
+
+        // Batch para Métodos de Pago
+        ScrollTrigger.batch('.gsap-payment-card', {
+          start: 'top 85%',
+          once: true,
+          onEnter: (batch) =>
+            gsap.fromTo(
+              batch,
+              { autoAlpha: 0, y: 26 },
+              { autoAlpha: 1, y: 0, duration: 0.65, stagger: 0.09, ease: 'power2.out' }
+            )
+        });
+
+        // Microinteracción hover en tarjetas de proyecto
+        document.querySelectorAll('.project-card').forEach((card) => {
+          const art = card.querySelector('.project-art');
+          card.addEventListener('mouseenter', () => {
+            gsap.to(card, { y: -6, duration: 0.3, ease: 'power2.out' });
+            if (art) gsap.to(art, { scale: 1.05, duration: 0.4, ease: 'power2.out' });
+          });
+          card.addEventListener('mouseleave', () => {
+            gsap.to(card, { y: 0, duration: 0.3, ease: 'power2.out' });
+            if (art) gsap.to(art, { scale: 1, duration: 0.4, ease: 'power2.out' });
+          });
+        });
+
+        // GSAP Observer para detectar dirección de scroll / rueda / toque y refinar la barra superior
+        const scrollObserver = Observer.create({
+          target: window,
+          type: 'wheel,scroll,touch',
+          onChangeY: (self) => {
+            if (progressBar && self.velocityY !== 0) {
+              gsap.to(progressBar, {
+                height: Math.abs(self.velocityY) > 1200 ? '4px' : '3px',
+                duration: 0.2,
+                overwrite: 'auto'
+              });
+            }
+          }
+        });
+
+        // Limpieza automática si cambia la media query
+        return () => {
+          scrollObserver.kill();
+          gsap.ticker.remove(tickerCallback);
+          if (lenisInstance) {
+            lenisInstance.destroy();
+            lenisInstance = null;
+          }
+        };
+      });
+
+      // 2. Fallback accesible si el usuario prefiere reducir movimiento
+      mm.add('(prefers-reduced-motion: reduce)', () => {
+        gsap.set(
+          '.gsap-hero-reveal, .gsap-hero-card, .gsap-bento-item, .gsap-skill-pill, .gsap-payment-card',
+          { autoAlpha: 1, y: 0, scale: 1 }
+        );
+        window.addEventListener('scroll', () => {
+          const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+          if (progressBar) progressBar.style.transform = `scaleX(${pct})`;
+          if (backToTopBtn) {
+            backToTopBtn.style.opacity = window.scrollY > 420 ? '1' : '0';
+          }
+        });
+      });
+    }
+
+    // Interceptar enlaces internos (#...) y botón "Volver arriba" con lenis.scrollTo()
+    function setupSmoothNavigation() {
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (e) => {
+          const targetId = anchor.getAttribute('href');
+          if (!targetId || targetId === '#') return;
+          const targetEl = document.querySelector(targetId);
+          if (!targetEl) return;
+
+          e.preventDefault();
+          if (lenisInstance) {
+            lenisInstance.scrollTo(targetEl, { offset: -80 });
+          } else {
+            const top = targetEl.getBoundingClientRect().top + window.scrollY - 80;
+            window.scrollTo({ top });
+          }
+        });
+      });
+
+      const backToTopBtn = document.getElementById('back-to-top-btn');
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', () => {
+          if (lenisInstance) {
+            lenisInstance.scrollTo(0);
+          } else {
+            window.scrollTo({ top: 0 });
+          }
+        });
+      }
+    }
+
+    // Filtrado de Proyectos con GSAP Flip + ScrollTrigger.refresh()
+    function setupProjectFilters() {
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('.project-card');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+
+          filterBtns.forEach((b) => {
+            b.classList.remove('bg-[#1D4ED8]', 'text-white', 'shadow-md', 'shadow-[#1D4ED8]/25');
+            b.classList.add('border', 'border-white/10', 'bg-white/5', 'text-slate-300');
+          });
+          btn.classList.remove('border', 'border-white/10', 'bg-white/5', 'text-slate-300');
+          btn.classList.add('bg-[#1D4ED8]', 'text-white', 'shadow-md', 'shadow-[#1D4ED8]/25');
+
+          const state = Flip.getState(cards);
+
+          cards.forEach((card) => {
+            const cat = card.getAttribute('data-category');
+            if (filter === 'all' || cat === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+
+          Flip.from(state, {
+            duration: 0.5,
+            scale: true,
+            ease: 'power2.inOut',
+            stagger: 0.04,
+            onEnter: (elements) =>
+              gsap.fromTo(elements, { autoAlpha: 0, scale: 0.92 }, { autoAlpha: 1, scale: 1, duration: 0.35 }),
+            onLeave: (elements) =>
+              gsap.to(elements, { autoAlpha: 0, scale: 0.92, duration: 0.25 }),
+            onComplete: () => {
+              ScrollTrigger.refresh();
+              if (lenisInstance) lenisInstance.resize();
+            }
+          });
+        });
+      });
+    }
+
+    // Filtrado de Métodos de Pago con GSAP Flip + ScrollTrigger.refresh()
+    function setupPaymentFilters() {
+      const payBtns = document.querySelectorAll('.pay-filter-btn');
+      const payCards = document.querySelectorAll('.gsap-payment-card');
+
+      payBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-pay-filter');
+
+          payBtns.forEach((b) => {
+            b.classList.remove('bg-[#1D4ED8]', 'text-white', 'shadow-md', 'shadow-[#1D4ED8]/25');
+            b.classList.add('border', 'border-white/10', 'bg-white/5', 'text-slate-300');
+          });
+          btn.classList.remove('border', 'border-white/10', 'bg-white/5', 'text-slate-300');
+          btn.classList.add('bg-[#1D4ED8]', 'text-white', 'shadow-md', 'shadow-[#1D4ED8]/25');
+
+          const state = Flip.getState(payCards);
+
+          payCards.forEach((card) => {
+            const type = card.getAttribute('data-pay-type');
+            if (!type || filter === 'all' || type === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+
+          Flip.from(state, {
+            duration: 0.45,
+            scale: true,
+            ease: 'power2.out',
+            stagger: 0.04,
+            onComplete: () => {
+              ScrollTrigger.refresh();
+              if (lenisInstance) lenisInstance.resize();
+            }
+          });
+        });
+      });
+    }
+
+    // Interacciones de Modales (pausando Lenis con lenis.stop() / lenis.start()), Copiado y Formulario
+    function setupUIInteractions() {
+      const modal = document.getElementById('detail-modal');
+      const modalBox = document.getElementById('detail-modal-box');
+      const modalBadge = document.getElementById('modal-badge');
+      const modalTitle = document.getElementById('modal-title');
+      const modalDesc = document.getElementById('modal-desc');
+      const modalSpecs = document.getElementById('modal-specs');
+      const modalQrBox = document.getElementById('modal-qr-box');
+      const modalCopyBtn = document.getElementById('modal-copy-btn');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+
+      function openModal({ badge, title, desc, specs, showQr = false, copyPayload = '' }) {
+        // Pausar Lenis mientras el modal está abierto
+        if (lenisInstance) lenisInstance.stop();
+
+        modalBadge.textContent = badge;
+        modalTitle.textContent = title;
+        modalDesc.textContent = desc;
+        modalSpecs.textContent = specs;
+
+        if (showQr) {
+          modalQrBox.classList.remove('hidden');
+          modalQrBox.classList.add('flex');
+        } else {
+          modalQrBox.classList.add('hidden');
+          modalQrBox.classList.remove('flex');
+        }
+
+        if (copyPayload) {
+          modalCopyBtn.classList.remove('hidden');
+          modalCopyBtn.onclick = () => copyToClipboard(copyPayload);
+        } else {
+          modalCopyBtn.classList.add('hidden');
+        }
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        gsap.fromTo(
+          modalBox,
+          { autoAlpha: 0, scale: 0.92, y: 16 },
+          { autoAlpha: 1, scale: 1, y: 0, duration: 0.3, ease: 'power2.out' }
+        );
+      }
+
+      function closeModal() {
+        gsap.to(modalBox, {
+          autoAlpha: 0,
+          scale: 0.94,
+          duration: 0.2,
+          onComplete: () => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            // Reanudar Lenis al cerrar el modal
+            if (lenisInstance) lenisInstance.start();
+          }
+        });
+      }
+
+      // Click en tarjeta de proyecto
+      document.querySelectorAll('.project-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const idx = Number(card.getAttribute('data-project-id'));
+          const data = projectsData[idx];
+          if (data) {
+            openModal({
+              badge: data.badge,
+              title: data.title,
+              desc: data.desc,
+              specs: data.specs,
+              showQr: false
+            });
+          }
+        });
+      });
+
+      // Click en botón Ver ficha / QR de pago
+      document.querySelectorAll('.qr-modal-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const detailText = btn.getAttribute('data-qr-detail');
+          openModal({
+            badge: 'MÉTODO DE PAGO VERIFICADO',
+            title: btn.getAttribute('data-qr-title'),
+            desc: 'Verifica los datos antes de realizar tu transferencia y envía el comprobante por WhatsApp o correo.',
+            specs: detailText,
+            showQr: true,
+            copyPayload: detailText
+          });
+        });
+      });
+
+      closeModalBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+
+      // Botones de copiado rápido con respuesta táctil GSAP
+      document.querySelectorAll('.copy-pay-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const textToCopy = btn.getAttribute('data-copy');
+          gsap.fromTo(btn, { scale: 0.93 }, { scale: 1, duration: 0.25, ease: 'back.out(2)' });
+          copyToClipboard(textToCopy);
+        });
+      });
+
+      // Menú móvil
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Formulario de contacto
+      const contactForm = document.getElementById('contact-form');
+      const formFeedback = document.getElementById('form-feedback');
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        formFeedback.classList.remove('hidden');
+        gsap.fromTo(formFeedback, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.35 });
+        contactForm.reset();
+      });
+    }
+
+    // Inicialización al cargar DOM y fuentes
+    window.addEventListener('DOMContentLoaded', () => {
+      initLenisAndGSAP();
+      setupSmoothNavigation();
+      setupProjectFilters();
+      setupPaymentFilters();
+      setupUIInteractions();
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          ScrollTrigger.refresh();
+          if (lenisInstance) lenisInstance.resize();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
